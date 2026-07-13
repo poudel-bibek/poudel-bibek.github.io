@@ -16,7 +16,6 @@ layout: teaching
 
 
 ### AlphaTransit: Learning to design city scale transit routes
-&nbsp;
 
   - Slides: [2026](https://poudel-bibek.github.io/pdfs/slides/alphatransit)
 
@@ -24,7 +23,6 @@ layout: teaching
 ### &nbsp;
 
 ### Reinforcement Learning in Transformers
-&nbsp;
 
   - Slides: [2025](https://poudel-bibek.github.io/pdfs/slides/transformers_rl)
 
@@ -32,7 +30,6 @@ layout: teaching
 ### &nbsp;
 
 ### Exploration Strategies
-&nbsp;
 
   - Slides: [2025](https://poudel-bibek.github.io/pdfs/slides/exploration_strategies)
 
@@ -40,7 +37,6 @@ layout: teaching
 ### &nbsp;
 
 ### SUMO Various Topics
-&nbsp;
 
   - Slides: [2024](https://poudel-bibek.github.io/pdfs/slides/sumo_class)
 
@@ -48,7 +44,6 @@ layout: teaching
 ### &nbsp;
 
 ### An Introduction to Transformers
-&nbsp;
 
   - Slides: [2023](https://poudel-bibek.github.io/pdfs/slides/intro_to_transformers)
 
@@ -56,7 +51,6 @@ layout: teaching
 ### &nbsp;
 
 ### Optimization and Stochastic Gradient Descent
-&nbsp;
 
   - Slides: [2023](https://poudel-bibek.github.io/pdfs/slides/optimization_sgd) | [2022](https://poudel-bibek.github.io/pdfs/slides/optimization_sgd)
 
@@ -64,7 +58,6 @@ layout: teaching
 ### &nbsp;
 
 ### Introduction to Adversarial Machine Learning
-&nbsp;
 
   - Slides: [2021](https://poudel-bibek.github.io/pdfs/slides/intro_to_aml)
 
@@ -76,7 +69,6 @@ layout: teaching
 
 
 ### At University of Memphis
-&nbsp;
 
   - COMP 7/8720 Artificial Intelligence
 
@@ -90,7 +82,6 @@ layout: teaching
 ### &nbsp;
 
 ### At University of Tennessee
-&nbsp;
 
   - ECE414/517 Reinforcement Learning  
 
