@@ -8,11 +8,12 @@ hiddenInHomeList: true
 layout: teaching
 ---
 
+I have served as a teaching assistant and guest lecturer for various graduate and undergraduate courses.
 
 -------------------
 
 
-#### Guest Lectures
+#### Lectures
 
 
 ### AlphaTransit: Learning to design city scale transit routes
@@ -65,7 +66,7 @@ layout: teaching
 -------------------
 
 
-#### Teaching Assistant
+#### Teaching Assistance
 
 
 ### At University of Memphis
