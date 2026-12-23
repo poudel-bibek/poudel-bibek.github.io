@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('pref-theme') || 'light';
+    document.querySelector('meta[name=color-scheme]').content = document.documentElement.dataset.theme;
+  </script>
+  <style>html { background: #ffffff } html[data-theme="dark"] { background: #1e1f21 }</style>
+  <link rel="preload" href="https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#page" blocking="render">
+  <title>Bibek Poudel</title>
+  <meta name="description" content="Bibek Poudel is a postdoctoral researcher in the CART Lab at Purdue University.">
+  <link rel="canonical" href="https://poudel-bibek.github.io/">
+  <meta property="og:title" content="Bibek Poudel">
+  <meta property="og:description" content="Bibek Poudel is a postdoctoral researcher in the CART Lab at Purdue University.">
+  <meta property="og:url" content="https://poudel-bibek.github.io/">
+  <meta property="og:image" content="https://poudel-bibek.github.io/img/bibek-poudel.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="/">Bibek Poudel</a>
+    <nav id="menu">
+      <a href="/posts/publications/" data-label="Publications">Publications</a>
+      <a href="/projects/" data-label="Projects">Projects</a>
+      <a href="/teaching/" data-label="Teaching">Teaching</a>
+      <a href="/blog/" data-label="Blog">Blog</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="moon" viewBox="2.04 2 19.96 19.96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h20"/><path d="M1 9h20"/><path d="M1 17h20"/></svg>
+    </button>
+  </header>
+
+  <main id="page">
+    <div class="group head">
+      <div class="bio">
+        <div class="hello">
+          <img class="me" src="/img/bibek-poudel.jpg" alt="Bibek Poudel" width="500" height="601">
+          <span class="wave" role="img" aria-label="Waving hand">👋</span>
+          <h1>Hi, I am Bibek Poudel.</h1>
+        </div>
+        <p>I am a postdoctoral researcher in the <a href="https://engineering.purdue.edu/CARTLab">Connected Automated and Resilient Transportation Lab</a> at Purdue University, where I work with <a href="https://engineering.purdue.edu/CCE/People/ptProfile?resource_id=244000">Dr.&nbsp;Yiheng&nbsp;Feng</a> and <a href="https://engineering.purdue.edu/CCE/People/ptProfile?resource_id=241080">Dr.&nbsp;Sogand&nbsp;Hasanzadeh</a> on two projects:</p>
+        <ul>
+          <li>I lead the <a href="https://swz.engineering.purdue.edu/">Integrated Smart Work Zone</a> project, which warns drivers and road crews of danger in real time.</li>
+          <li>I develop safety systems that make autonomous vehicles resilient to cyberattacks.</li>
+        </ul>
+        <p>I completed my Ph.D. in Computer Science from the University of Tennessee, Knoxville where I was advised by <a href="https://weizi-li.github.io/">Dr.&nbsp;Weizi&nbsp;Li</a> in the <a href="https://fluidic-city.github.io/">Fluidic City Lab</a>. During my Ph.D., I built systems that learn from experience to solve <span class="whole">real-world</span> problems in transportation and robotics. In transportation, I used reinforcement learning to develop agents in <span class="whole">multi-agent</span> simulation that improve traffic flow for safer, more efficient mobility, whereas in robotics, I worked on real-time and <span class="whole">human-in-the-loop</span> control of physical systems. This work was supported by the <a href="https://ctr.utk.edu/">Center for Transportation Research</a> and included collaborations with <a href="https://epic.eecs.utk.edu/">EPIC Lab</a> and <a href="https://volsec.utk.edu/mosis-lab/">MoSIS Lab</a>.</p>
+        <p>For more on my background and experience, please see my <a href="/pdfs/BP_resume.pdf">resume</a>. Outside of research, I sometimes write on my <a href="/blog/">blog</a>, and I have built a few things:</p>
+        <ul>
+          <li><a href="/Darpan/">Darpan</a>, a free and private remote desktop for Mac, Windows, and Linux</li>
+          <li><a href="https://alphatransit.app/">alphatransit.app</a>, an agent that designs <span class="whole">city-scale</span> transit routes</li>
+          <li><a href="https://cowrite.io/">cowrite.io</a>, a tool that helps researchers publish faster</li>
+        </ul>
+        <div class="contact">
+          <a href="mailto:iambibek@me.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2.5 6.5 9.5 6.5 9.5-6.5"/></svg>
+            Email
+          </a>
+          <a href="https://linkedin.com/in/poudelbibek">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><path d="M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://scholar.google.com/citations?user=PzBn1jgAAAAJ&amp;hl=en">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 1.5 9.2 12 15l10.5-5.8z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22.5 9.2v6"/></svg>
+            Scholar
+          </a>
+          <a href="https://github.com/poudel-bibek">
+            <svg viewBox="-0.25 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+          <a href="https://x.com/bibek_poudel_">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h4.6L21 21h-4.6z"/><path d="m19.8 3-7 7.6M10.9 13.2 3.8 21"/></svg>
+            Twitter
+          </a>
+          <a href="https://poudell.substack.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18M3 7h18"/><path d="M3 11h18v10.5L12 16.6l-9 4.9z"/></svg>
+            Substack
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="group">
+      <h2>Latest posts</h2>
+      <div>
+        <!-- posts -->
+        <article class="post">
+          <h3><a href="https://poudell.substack.com/p/lessons-on-leetcode-part-i">Lessons on LeetCode: Part I</a></h3>
+          <p>Things I learned from solving LeetCode problems in Python</p>
+          <p class="when">July 11, 2026</p>
+        </article>
+        <!-- /posts -->
+      </div>
+    </section>
+  </main>
+
+  <div class="scene home"></div>
+</body>
+</html>

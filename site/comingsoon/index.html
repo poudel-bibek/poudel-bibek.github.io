@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('pref-theme') || 'light';
+    document.querySelector('meta[name=color-scheme]').content = document.documentElement.dataset.theme;
+  </script>
+  <style>html { background: #ffffff } html[data-theme="dark"] { background: #1e1f21 }</style>
+  <link rel="preload" href="https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#page" blocking="render">
+  <title>Coming soon | Bibek Poudel</title>
+  <meta name="description" content="This content is coming soon! Please check back later.">
+  <link rel="canonical" href="https://poudel-bibek.github.io/comingsoon/">
+  <meta property="og:title" content="Coming soon | Bibek Poudel">
+  <meta property="og:description" content="This content is coming soon! Please check back later.">
+  <meta property="og:url" content="https://poudel-bibek.github.io/comingsoon/">
+  <meta property="og:image" content="https://poudel-bibek.github.io/img/bibek-poudel.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="/">Bibek Poudel</a>
+    <nav id="menu">
+      <a href="/posts/publications/" data-label="Publications">Publications</a>
+      <a href="/projects/" data-label="Projects">Projects</a>
+      <a href="/teaching/" data-label="Teaching">Teaching</a>
+      <a href="/blog/" data-label="Blog">Blog</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="moon" viewBox="2.04 2 19.96 19.96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h20"/><path d="M1 9h20"/><path d="M1 17h20"/></svg>
+    </button>
+  </header>
+
+  <main id="page">
+    <div class="group head">
+      <h1>Coming soon</h1>
+      <p class="intro">This content is coming soon! Please check back later.</p>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+/* One stylesheet for the whole site. DESIGN.md explains every choice here, and
+   scripts/check_design.py makes sure the two agree. */
+
+@view-transition { navigation: auto; }      /* pages melt into each other instead of cutting */
+
+/* Lora, straight from Google's font host. Every page asks for it up front, so it is there with the first words.
+   swap: words are never hidden while waiting for it. */
+@font-face { font-family: Lora; font-weight: 400 700; font-display: swap; src: url("https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Lora; font-weight: 400 700; font-display: swap; src: url("https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwT7I_FMl_GW8g.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }   /* names like Çağdaş Karataş */
+
+/* Georgia, stretched to take exactly the room Lora takes, so nothing moves in the moment before Lora arrives */
+@font-face { font-family: "Lora stand-in"; font-weight: 400; src: local("Georgia"); size-adjust: 104.8%; ascent-override: 96%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Lora stand-in"; font-weight: 600; src: local("Georgia Bold"), local("Georgia-Bold"); size-adjust: 92%; ascent-override: 109.3%; descent-override: 29.6%; line-gap-override: 0%; }
+
+:root {                    /* morning */
+  --bg: #ffffff;
+  --ink: #18212b;
+  --text: #3a444f;
+  --muted: #66707b;
+  --line: #dfe4ea;
+  --name: #1b6aa5;
+  --link: #1b6aa5;
+  --rule: rgb(27 106 165 / 0.32);   /* the thin underline of a link */
+  --shade: rgb(24 33 43 / 0.3);
+  --regular: 400;
+  --dim: 1;
+  color-scheme: light;
+
+  --page: 2.5rem;          /* the only four text sizes */
+  --title: 1.3125rem;
+  --body: 1.0625rem;
+  --detail: 0.9375rem;
+
+  --label: 8.5rem;         /* left column with group labels */
+  --measure: 44rem;        /* text column */
+  --tile: 9.375rem;        /* paper tiles */
+}
+
+[data-theme="dark"] {      /* night */
+  --bg: #1e1f21;
+  --ink: #e2e3e5;
+  --text: #c6c8cb;
+  --muted: #999ca1;
+  --line: #37393d;
+  --name: #e01f1b;
+  --link: #e2e3e5;
+  --rule: rgb(226 227 229 / 0.32);
+  --shade: rgb(0 0 0 / 0.35);
+  --regular: 440;          /* light letters on dark look thinner than they are */
+  --dim: 0.82;             /* tiles and the hand are the same picture, turned down */
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; }
+html { background: var(--bg); font-size: 90%; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; scrollbar-gutter: stable; }   /* one dial for the size of everything */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  font: var(--regular) var(--body)/1.7 Lora, "Lora stand-in", Georgia, "Times New Roman", serif;
+}
+[data-theme="dark"] body { -webkit-font-smoothing: antialiased; }
+
+p { text-wrap: pretty; }
+.whole { white-space: nowrap; }      /* hyphenated words stay in one piece, and still copy cleanly */
+h1, h2, h3 { color: var(--ink); text-wrap: balance; }
+h1 { margin-left: -0.055em; font-size: var(--page); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+h3 { font-size: var(--title); font-weight: 600; line-height: 1.35; }
+
+a { color: var(--link); text-decoration: underline 1px var(--rule); text-underline-offset: 0.28em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 3px; }
+
+/* ---- Header: stays in view, a little slimmer once you scroll ---- */
+main { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 2rem; }
+.top {
+  --edge: max(2rem, calc(50% - 31rem));   /* lines up with the page below */
+  position: sticky;
+  top: -1.4rem;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  gap: 1.6rem;
+  padding: 2.4rem var(--edge) 0.9rem;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.top.moved { border-color: var(--line); }
+.top a { text-decoration: none; }
+.name { margin-right: auto; color: var(--name); font-size: var(--title); font-weight: 600; }
+.top nav { display: flex; gap: 1.6rem; }
+.top nav a, .theme, .menu { color: var(--muted); }
+.top nav a:hover, .theme:hover { color: var(--ink); }
+.top nav [aria-current] { color: var(--ink); font-weight: 600; }
+.top nav a::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }   /* room for the bold version, so the menu never moves */
+/* the icons are exactly as tall as the menu's letters, from the top of the l to the bottom of the g */
+.theme, .menu { display: flex; padding: 0.75rem; margin: -0.75rem; border: 0; background: none; font-size: var(--body); line-height: 1; cursor: pointer; }
+.theme svg, .menu svg { position: relative; top: 0.271em; width: auto; height: 1.026em; }
+.menu { display: none; }
+[data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
+
+/* ---- Groups: a quiet label on the left, its entries on the right ---- */
+main { flex: 1; padding-top: 5.6rem; padding-bottom: 5rem; }
+.group { display: grid; grid-template-columns: var(--label) minmax(0, var(--measure)); margin-top: 4.5rem; }
+.group.head { margin-top: 0; }
+.group > :not(h2) { grid-column: 2; }
+.group > h2 {
+  max-width: 7rem;          /* a long label wraps instead of touching its entries */
+  position: sticky;
+  top: 5.2rem;
+  align-self: start;
+  color: var(--muted);
+  font-size: var(--detail);
+  font-weight: 500;
+  line-height: 1.77rem;    /* lines up with the first title */
+}
+.group:has(.post) > h2 { padding-top: 1.45rem; }
+.group.year > h2 { width: 6.25rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line); }   /* Publications only: a short line under the year */
+.group.head:has(> h1):has(+ .group)::after { content: ""; grid-column: 2; margin-top: 1.7rem; border-top: 1px solid var(--line); }   /* and one under the page title */
+.group.head:has(> h1) + .group { margin-top: 3rem; }
+.intro { margin-top: 1rem; }
+
+/* ---- Entries: the title leads, everything under it is one size down ---- */
+.entry + .entry { margin-top: 3rem; }
+.entry.pictured { display: grid; grid-template-columns: minmax(0, 1fr) var(--tile); gap: 0 2.5rem; align-items: start; }
+.entry p, .entry ul { margin-top: 0.5rem; font-size: var(--detail); line-height: 1.6; }
+.people b { color: var(--ink); font-weight: 500; }
+.meta { display: flex; flex-wrap: wrap; gap: 0 1.15rem; color: var(--muted); }
+.meta span { margin-right: 0.35rem; }
+[data-theme="dark"] .meta a { color: var(--text); }
+[data-theme="dark"] .meta a:hover { color: var(--ink); }
+
+/* ---- Rows: a compact list. The year sits right in front of its title, and the two are one plain link. ---- */
+.rows { margin-top: -0.3rem; }
+.rows a { display: grid; grid-template-columns: 5.25rem auto; gap: 0 1rem; align-items: baseline; width: fit-content; padding: 0.3rem 0; text-decoration: none; }
+.rows span { font-size: var(--detail); line-height: 1.5; text-decoration: underline 1px var(--rule); text-underline-offset: 0.28em; }
+.rows a:hover span { text-decoration-color: currentColor; }
+.rows b { color: var(--ink); font-weight: 500; line-height: 1.5; }
+
+/* ---- Paper tiles: drawn from the paper. Under the pointer they lift and lean a little, like a card
+   picked up off a desk, and the paper lightens as it turns to the light in the top left. ---- */
+.tile { --x: 0; --y: 0; perspective: 36rem; }      /* where the pointer is on the tile, from -1 to 1 */
+.tile img {
+  width: 100%;
+  height: auto;
+  opacity: var(--dim);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px var(--shade), 0 8px 18px -10px var(--shade);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.7s, opacity 0.4s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile:hover img {
+    transform: translateY(-2px) scale(1.025) rotateX(calc(var(--y) * -5deg)) rotateY(calc(var(--x) * 5deg));
+    filter: brightness(calc(0.97 - 0.03 * (var(--x) + var(--y))));
+    box-shadow: 0 1px 2px var(--shade), calc(var(--x) * -7px) calc(15px - var(--y) * 6px) 26px -12px var(--shade);
+    transition-duration: 0.25s;
+  }
+}
+
+/* ---- Blog posts: the whole box is the link ---- */
+.post { position: relative; padding: 1.4rem 1.6rem; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; transition: border-color 0.2s; }
+.post:hover { border-color: var(--muted); }
+.post + .post { margin-top: 1rem; }
+.post h3 a { color: inherit; text-decoration: none; }
+.post h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.post p { margin-top: 0.35rem; font-size: var(--detail); line-height: 1.6; }
+.when { color: var(--muted); }
+
+/* ---- Home. Contact labels start on the text's left edge, and each logo is centered over its label. ---- */
+.hello { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 0.9rem 2.25rem; align-items: end; }
+.me { grid-row: 1 / 3; width: 11rem; height: auto; border-radius: 6px; }
+.wave { font-size: var(--page); line-height: 1; opacity: var(--dim); }
+.bio p, .bio ul { margin-top: 1.2rem; }
+.bio p:has(+ ul) + ul { margin-top: 0.8rem; }
+.bio ul + p { margin-top: 1.6rem; }
+.bio .hello + p { margin-top: 2.5rem; }
+.bio ul { padding-left: 1.2rem; list-style: disc; }
+.bio li { padding-left: 0.3rem; }
+.bio li { line-height: 1.5; }
+.bio li + li { margin-top: 0.65rem; }
+.bio li::marker { color: var(--muted); }
+
+.contact { display: flex; flex-wrap: wrap; gap: 1.25rem 1.8rem; margin-top: 2.75rem; }
+.contact a { display: flex; flex-direction: column; align-items: center; justify-self: start; gap: 0.45rem; color: var(--muted); font-size: var(--detail); line-height: 1.3; text-decoration: none; }
+.contact a:hover { color: var(--ink); }
+.contact svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: var(--link); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+
+/* ---- Scenes: transparent where the sky meets the page. The sky starts behind the last lines of
+   text, and anything too tall is cut from the bottom. ---- */
+.scene { position: relative; z-index: -1; height: clamp(17rem, 45vw, 46rem); margin-top: max(-13vw, -12rem); background: center top / cover no-repeat; }
+.scene.home { background-image: url("/img/mountains/home-light.webp"); }
+.scene.publications { background-image: url("/img/mountains/publications-light.webp"); }
+.scene.projects { background-image: url("/img/mountains/projects-light.webp"); }
+.scene.teaching { background-image: url("/img/mountains/teaching-light.webp"); }
+.scene.blog { background-image: url("/img/mountains/blog-light.webp"); }
+[data-theme="dark"] .scene.home { background-image: url("/img/mountains/home-dark.webp"); }
+[data-theme="dark"] .scene.publications { background-image: url("/img/mountains/publications-dark.webp"); }
+[data-theme="dark"] .scene.projects { background-image: url("/img/mountains/projects-dark.webp"); }
+[data-theme="dark"] .scene.teaching { background-image: url("/img/mountains/teaching-dark.webp"); }
+[data-theme="dark"] .scene.blog { background-image: url("/img/mountains/blog-dark.webp"); }
+
+/* ---- Blocks rise in once while scrolling (site.js marks the ones below the screen). The tile follows a moment later. ---- */
+.arrives, .arrives .tile { transition: opacity 0.7s cubic-bezier(0.2, 0.6, 0.3, 1), transform 0.7s cubic-bezier(0.2, 0.6, 0.3, 1); }
+.arrives .tile { transition-delay: 0.12s; }
+.below { opacity: 0; transform: translateY(1.75rem); }
+.below .tile { opacity: 0; transform: translateY(0.9rem); }
+
+/* ---- Going to another page is a quick fade. Changing the theme is a slow one, like dawn. ----
+   The new picture comes in on top of the old one. Browsers normally add the two together, which
+   flashes on a dark page. */
+::view-transition { background: var(--bg); }
+@keyframes come-in { from { opacity: 0; } }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: come-in 0.18s ease both; mix-blend-mode: normal; }
+.dawn::view-transition-new(root) { animation: come-in 1.2s cubic-bezier(0.4, 0, 0.3, 1) both; }
+
+/* ---- Small screens: labels move above their entries ---- */
+@media (max-width: 56rem) {      /* one centered column */
+  main { max-width: calc(var(--measure) + 4rem); padding-top: 3.6rem; }
+  .top { --edge: max(2rem, calc(50% - var(--measure) / 2)); }
+  .group { grid-template-columns: minmax(0, var(--measure)); }
+  .group > :not(h2) { grid-column: 1; }
+  .group > h2 { position: static; max-width: none; margin-bottom: 1.1rem; }
+  .group:has(.post) > h2 { padding-top: 0; }
+  .group.year > h2 { margin-bottom: 1.5rem; }
+  .group.head:has(> h1):has(+ .group)::after { grid-column: 1; }
+}
+@media (max-width: 40rem) {
+  html { font-size: 100%; }
+  :root { --page: 2rem; --title: 1.1875rem; --tile: 6.25rem; }
+  main { padding: 2.4rem 1.5rem 3rem; }
+  /* one row: the name, the moon, and three lines that turn into a cross and open the links */
+  .top { --edge: 1.5rem; top: 0; gap: 1.6rem; padding-top: 0.95rem; padding-bottom: 0.95rem; }
+  .theme, .menu { font-size: var(--title); }
+  .theme svg, .menu svg { top: 0.016em; height: 0.771em; }      /* as tall as the name's letters */
+  .menu { display: flex; }
+  .open .menu { color: var(--ink); }
+  .top.open { border-color: transparent; }      /* the line moves below the links */
+  .menu path { transform-box: view-box; transform-origin: center; transition: transform 0.25s, opacity 0.15s; }
+  .open .menu path:first-child { transform: rotate(45deg) translateY(8px); }
+  .open .menu path:nth-child(2) { opacity: 0; }
+  .open .menu path:last-child { transform: rotate(-45deg) translateY(-8px); }
+  .top nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.25rem var(--edge) 1.1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.2s, transform 0.25s, visibility 0.25s;
+  }
+  .open nav { opacity: 1; visibility: visible; transform: none; }
+  .top nav a { padding: 0.55rem 0; }
+  .group { margin-top: 3.5rem; }
+  .entry.pictured { gap: 0 1.25rem; }
+  .hello { gap: 1.4rem 1.25rem; }
+  .me { grid-row: 1; }
+  .hello h1 { grid-column: 1 / -1; }
+  .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem 0; }      /* two even rows of three */
+}
+@media (max-width: 22rem) {      /* the smallest phones */
+  main { padding-left: 1rem; padding-right: 1rem; }
+  .top { --edge: 1rem; }
+}
+@media (max-width: 40rem) and (scripting: none) {      /* the menu button needs JavaScript; without it the links simply stay open */
+  .menu { display: none; }
+  .top { flex-wrap: wrap; }
+  .top nav { position: static; order: 3; width: 100%; flex-direction: row; gap: 1rem; padding: 0; border: 0; opacity: 1; visibility: visible; transform: none; }
+}
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } .top nav, .menu path { transition: none; } }
+@media print { .below, .below .tile { opacity: 1; transform: none; } .top nav, .theme, .menu, .tile, .wave, .scene { display: none; } }

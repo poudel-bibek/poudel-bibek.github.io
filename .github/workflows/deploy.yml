@@ -1,0 +1,44 @@
+# Publishes the site/ folder as it is. There is no build step.
+name: Deploy site
+
+on:
+  push:
+    branches: ["main"]
+
+  # Once a day, so new Substack posts show up
+  schedule:
+    - cron: "0 6 * * *"
+
+  # Can also be started by hand from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time, and never stop one halfway
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Add the latest Substack posts
+        run: python3 scripts/update_posts.py
+      - name: Check the site against DESIGN.md
+        run: python3 scripts/check_design.py
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

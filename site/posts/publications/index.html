@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('pref-theme') || 'light';
+    document.querySelector('meta[name=color-scheme]').content = document.documentElement.dataset.theme;
+  </script>
+  <style>html { background: #ffffff } html[data-theme="dark"] { background: #1e1f21 }</style>
+  <link rel="preload" href="https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwT7I_FMl_GW8g.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#page" blocking="render">
+  <title>Publications | Bibek Poudel</title>
+  <meta name="description" content="Papers by Bibek Poudel on transportation and robotics.">
+  <link rel="canonical" href="https://poudel-bibek.github.io/posts/publications/">
+  <meta property="og:title" content="Publications | Bibek Poudel">
+  <meta property="og:description" content="Papers by Bibek Poudel on transportation and robotics.">
+  <meta property="og:url" content="https://poudel-bibek.github.io/posts/publications/">
+  <meta property="og:image" content="https://poudel-bibek.github.io/img/bibek-poudel.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="/">Bibek Poudel</a>
+    <nav id="menu">
+      <a href="/posts/publications/" data-label="Publications" aria-current="page">Publications</a>
+      <a href="/projects/" data-label="Projects">Projects</a>
+      <a href="/teaching/" data-label="Teaching">Teaching</a>
+      <a href="/blog/" data-label="Blog">Blog</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch between light and dark">
+      <svg class="moon" viewBox="2.04 2 19.96 19.96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h20"/><path d="M1 9h20"/><path d="M1 17h20"/></svg>
+    </button>
+  </header>
+
+  <main id="page">
+    <div class="group head">
+      <h1>Publications</h1>
+    </div>
+
+    <section class="group year">
+      <h2>Under review</h2>
+      <div>
+        <article class="entry pictured">
+          <div>
+            <h3>AlphaTransit: Learning to Design <span class="whole">City-Scale</span> Transit Routes</h3>
+            <p class="people"><b>Bibek&nbsp;Poudel</b>, Sai&nbsp;Swaminathan, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <a href="https://arxiv.org/pdf/2605.28730">arXiv</a>
+              <a href="https://youtu.be/Z_cvsM0MqFs">Video</a>
+              <a href="https://github.com/poudel-bibek/AlphaTransit">Code</a>
+              <a href="https://alphatransit.app/">Research Preview</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/alphatransit.webp" alt="A search tree choosing the next move, and the bus routes it built across Bloomington" width="450" height="450" decoding="sync" fetchpriority="high">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3>DeCoR: Design and Control <span class="whole">Co-Optimization</span> for Urban Streets Using Reinforcement Learning</h3>
+            <p class="people"><b>Bibek&nbsp;Poudel</b>, Lei&nbsp;Zhu, Kevin&nbsp;Heaslip, Sai&nbsp;Swaminathan, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <a href="https://arxiv.org/abs/2605.21311">arXiv</a>
+              <a href="https://youtu.be/fmLydgvk2p4">Video</a>
+              <a href="https://github.com/poudel-bibek/DeCoR">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/decor.webp" alt="Peaks showing where people want to cross, a street with crosswalks right below them, and the signal that runs it" width="450" height="450" decoding="sync" fetchpriority="high">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3><span class="whole">Learning-Guided</span> Sparsification of Dynamic Graphs in Robotic Exploration</h3>
+            <p class="people">Adithya V.&nbsp;Sastry, <b>Bibek&nbsp;Poudel</b>, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <a href="https://arxiv.org/abs/2604.16509">arXiv</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/sparse.webp" alt="A robot explores among walls. Its search tree is pale, and the few branches worth keeping stand out" width="450" height="450" decoding="sync" fetchpriority="high">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group year">
+      <h2>2025</h2>
+      <div>
+        <article class="entry pictured">
+          <div>
+            <h3>Joint Pedestrian and Vehicle Traffic Optimization in Urban Environments using Reinforcement Learning</h3>
+            <p class="people"><b>Bibek&nbsp;Poudel</b>, Xuan&nbsp;Wang, Weizi&nbsp;Li, Lei&nbsp;Zhu, and Kevin&nbsp;Heaslip</p>
+            <p class="meta">
+              <span>IROS 2025</span>
+              <a href="https://ieeexplore.ieee.org/document/11247331">Paper</a>
+              <a href="https://arxiv.org/abs/2504.05018">arXiv</a>
+              <a href="https://youtu.be/zMbu8zeQEFs">Video</a>
+              <a href="https://www.youtube.com/watch?v=Tec3H72cDT4">Demo</a>
+              <a href="https://github.com/poudel-bibek/Urban-Control">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/joint-pedestrian.webp" alt="One campus street with an intersection and seven crosswalks, all run by a single controller" width="450" height="450" decoding="sync" fetchpriority="high">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3>Beacon: A Naturalistic Driving Dataset During Blackouts for Benchmarking Traffic Reconstruction and Control</h3>
+            <p class="people">Supriya&nbsp;Sarker, Iftekharul&nbsp;Islam, <b>Bibek&nbsp;Poudel</b>, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <span>IROS 2025</span>
+              <a href="https://arxiv.org/abs/2412.14208">arXiv</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/beacon.webp" alt="A corner camera records every path through an intersection while its traffic signal is dark" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3>VibRun: <span class="whole">Real-time</span> Unobtrusive Gait Analysis for Treadmill Running via Footstep Vibrations</h3>
+            <p class="people">Tianhao&nbsp;Wu, Yi&nbsp;Wu, <b>Bibek&nbsp;Poudel</b>, Syed Irfan Ali&nbsp;Meerza, Rajasi Gore&nbsp;Athawale, Weizi&nbsp;Li, Zan&nbsp;Gao, Çağdaş&nbsp;Karataş, and Jian&nbsp;Liu</p>
+            <p class="meta">
+              <span>UbiComp 2025</span>
+              <a href="https://dl.acm.org/doi/abs/10.1145/3749539">Paper</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/vibrun.webp" alt="A runner on a treadmill, the shaking a sensor in its base picks up, and the pressure under each foot that it reveals" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3>PulseRide: A Robotic Wheelchair for Personalized Exertion Control with <span class="whole">Human-in-the-Loop</span> Reinforcement Learning</h3>
+            <p class="people">Azizul&nbsp;Zahid, <b>Bibek&nbsp;Poudel</b>, Danny&nbsp;Scott, Jason&nbsp;Scott, Scott&nbsp;Crouter, Weizi&nbsp;Li, and Sai&nbsp;Swaminathan</p>
+            <p class="meta">
+              <span>CHASE 2025</span>
+              <a href="https://arxiv.org/abs/2506.05056">arXiv</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/pulseride.webp" alt="The rider, the heartbeat the wheelchair listens to, and the effort it keeps in a healthy range" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group year">
+      <h2>2024</h2>
+      <div>
+        <article class="entry pictured">
+          <div>
+            <h3>EnduRL: Enhancing Safety, Stability, and Efficiency of Mixed Traffic Under <span class="whole">Real-World</span> Perturbations Via Reinforcement Learning</h3>
+            <p class="people"><b>Bibek&nbsp;Poudel</b>, Weizi&nbsp;Li, and Kevin&nbsp;Heaslip</p>
+            <p class="meta">
+              <span>IROS 2024</span>
+              <a href="https://ieeexplore.ieee.org/document/10802689">Paper</a>
+              <a href="https://arxiv.org/abs/2311.12261">arXiv</a>
+              <a href="https://youtu.be/TpyKSPNtrxM">Video</a>
+              <a href="https://github.com/poudel-bibek/EnduRL">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/endurl.webp" alt="A ring of traffic where a few robot cars absorb a sudden brake, so the wave inside dies out instead of spreading" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3>AutoJoin: Efficient Adversarial Training against <span class="whole">Gradient-Free</span> Perturbations for Robust Maneuvering via Denoising Autoencoder and Joint Learning</h3>
+            <p class="people">Michael&nbsp;Villarreal, <b>Bibek&nbsp;Poudel</b>, Ryan&nbsp;Wickman, Yu&nbsp;Shen, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <span>IROS 2024</span>
+              <a href="https://ieeexplore.ieee.org/abstract/document/10802857">Paper</a>
+              <a href="https://arxiv.org/abs/2205.10933">arXiv</a>
+              <a href="https://youtu.be/Gb-byAgnskI">Video</a>
+              <a href="https://github.com/tmvllrrl/AutoJoin">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/autojoin.webp" alt="A corrupted view goes in; the network learns to clean it up and to steer, both at once" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3>CARL: <span class="whole">Congestion-Aware</span> Reinforcement Learning for <span class="whole">Imitation-based</span> Perturbations in Mixed Traffic Control</h3>
+            <p class="people"><b>Bibek&nbsp;Poudel</b>, Weizi&nbsp;Li, and Shuai&nbsp;Li</p>
+            <p class="meta">
+              <span>IEEE CYBER 2024</span>
+              <a href="https://ieeexplore.ieee.org/document/10749026">Paper</a>
+              <a href="https://arxiv.org/abs/2404.00796">arXiv</a>
+              <a href="https://github.com/poudel-bibek/CARL">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/carl.webp" alt="The robot car reads the gaps ahead and knows which stage of a jam it is driving into: forming, congested, leaving, or free" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3>Mixed Traffic Control and Coordination from Pixels</h3>
+            <p class="people">Michael&nbsp;Villarreal, <b>Bibek&nbsp;Poudel</b>, Jia&nbsp;Pan, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <span>ICRA 2024</span>
+              <a href="https://ieeexplore.ieee.org/abstract/document/10610517">Paper</a>
+              <a href="https://arxiv.org/abs/2302.09167">arXiv</a>
+              <a href="https://youtu.be/g-aBGhdFHXU">Video</a>
+              <a href="https://github.com/tmvllrrl/mtc-pixels">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/mtc-pixels.webp" alt="The figure-eight road, and the coarse picture the cars learn from" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group year">
+      <h2>2023</h2>
+      <div>
+        <article class="entry pictured">
+          <div>
+            <h3>Can ChatGPT Enable ITS? The Case of Mixed Traffic Control via Reinforcement Learning</h3>
+            <p class="people">Michael&nbsp;Villarreal, <b>Bibek&nbsp;Poudel</b>, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <span>ITSC 2023</span>
+              <a href="https://ieeexplore.ieee.org/document/10422410">Paper</a>
+              <a href="https://arxiv.org/abs/2306.08094">arXiv</a>
+              <a href="https://github.com/tmvllrrl/its-study">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/chatgpt-its.webp" alt="A question in plain words, and an answer that runs traffic on a ring, at an intersection, and through a bottleneck" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+
+        <article class="entry pictured">
+          <div>
+            <h3>Efficient <span class="whole">Quality-Diversity</span> Optimization through Diverse Quality Species</h3>
+            <p class="people">Ryan&nbsp;Wickman, <b>Bibek&nbsp;Poudel</b>, Michael&nbsp;Villarreal, Xiaofei&nbsp;Zhang, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <span>GECCO 2023</span>
+              <a href="https://dl.acm.org/doi/10.1145/3583133.3590581">Paper</a>
+              <a href="https://arxiv.org/abs/2304.07425">arXiv</a>
+              <a href="https://github.com/rwickman/NEAT_RL">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/dqs.webp" alt="One four-legged robot, and the map of the many different ways its species learned to walk" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group year">
+      <h2>2022</h2>
+      <div>
+        <article class="entry pictured">
+          <div>
+            <h3>Learning to Control DC Motor for Micromobility in Real Time with Reinforcement Learning</h3>
+            <p class="people"><b>Bibek&nbsp;Poudel</b>, Thomas&nbsp;Watson, and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <span>ITSC 2022</span>
+              <a href="https://doi.org/10.1109/ITSC55140.2022.9921919">Paper</a>
+              <a href="https://arxiv.org/abs/2108.00138">arXiv</a>
+              <a href="https://www.youtube.com/watch?v=TgZS54wQ3ss">Video</a>
+              <a href="https://github.com/poudel-bibek/NFQ_Golf_Cart">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/dc-motor.webp" alt="A motor turns a real steering wheel through a chain, and from any starting angle it learns to settle on the target" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group year">
+      <h2>2021</h2>
+      <div>
+        <article class="entry pictured">
+          <div>
+            <h3><span class="whole">Black-box</span> Adversarial Attacks on <span class="whole">Network-wide</span> <span class="whole">Multi-step</span> Traffic State Prediction Models</h3>
+            <p class="people"><b>Bibek&nbsp;Poudel</b> and Weizi&nbsp;Li</p>
+            <p class="meta">
+              <span>ITSC 2021</span>
+              <a href="https://doi.org/10.1109/ITSC48978.2021.9564671">Paper</a>
+              <a href="https://arxiv.org/abs/2110.08712">arXiv</a>
+              <a href="https://www.youtube.com/watch?v=yxOBCIl1o-Y">Video</a>
+              <a href="https://github.com/poudel-bibek/black_box_traffic">Code</a>
+            </p>
+          </div>
+          <div class="tile">
+            <img src="/img/tiles/black-box.webp" alt="Traffic sensors across the Los Angeles road network, and a forecast thrown off by an attack on a few of them" width="450" height="450" decoding="async" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="scene publications"></div>
+</body>
+</html>

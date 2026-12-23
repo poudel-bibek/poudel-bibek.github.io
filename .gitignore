@@ -4,3 +4,6 @@ public/
 resources/_gen/
 hugo_stats.json
 data/substack.json
+mountains/build/
+__pycache__/
+.claude/
