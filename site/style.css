@@ -99,9 +99,9 @@ main { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 2rem; }
 .top nav a:hover, .theme:hover { color: var(--ink); }
 .top nav [aria-current] { color: var(--ink); font-weight: 600; }
 .top nav a::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }   /* room for the bold version, so the menu never moves */
-/* the moon and sun are exactly as tall as the menu's letters, from the top of the l to the bottom of the g */
-.theme { display: flex; padding: 0.75rem; margin: -0.75rem; border: 0; background: none; font-size: var(--body); line-height: 1; cursor: pointer; }
-.theme svg { position: relative; top: 0.271em; width: auto; height: 1.026em; }
+/* the moon and sun are as tall as a capital letter of the menu and stand on the same line */
+.theme { display: flex; padding: 1rem 0.75rem; margin: -1rem -0.75rem; border: 0; background: none; font-size: var(--body); line-height: 1; cursor: pointer; }
+.theme svg { width: auto; height: 0.7em; }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 
 /* ---- Groups: a quiet label on the left, its entries on the right ---- */
@@ -234,12 +234,16 @@ main { flex: 1; padding-top: 5.6rem; padding-bottom: 5rem; }
   html { font-size: 100%; }
   :root { --page: 2rem; --title: 1.1875rem; --tile: 6.25rem; }
   main { padding: 2.4rem 1.5rem 3rem; }
-  /* the moon beside the name, the links below, always in view; scrolling hides the first row and keeps the links */
-  .top { --edge: 1.5rem; top: -3.4rem; flex-wrap: wrap; gap: 0.35rem 0; padding-top: 1.5rem; padding-bottom: 0.45rem; }
-  .theme { order: 1; font-size: var(--title); }
-  .theme svg { top: 0.016em; height: 0.771em; }      /* as tall as the name's letters */
-  .top nav { order: 2; width: 100%; gap: min(1.35rem, 5.2vw); }
-  .top nav a { padding: 0.4rem 0; font-size: var(--detail); }
+  /* the name and the moon, then the links below. Scrolling hides the first row, and site.js docks the initials
+     and the moon beside the links, all in one row. */
+  .top { --edge: 1.5rem; top: -3.45rem; display: grid; grid-template: 2rem auto / auto 1fr auto; gap: 0.3rem 0; padding-top: 1.5rem; padding-bottom: 0.35rem; }
+  .theme { grid-area: 1 / 3; align-self: baseline; font-size: clamp(0.75rem, 3.75vw, var(--detail)); }
+  .top nav { grid-area: 2 / 1 / 3 / 4; gap: min(1.35rem, 5.2vw); }
+  .top nav a { padding: 0.45rem 0; font-size: clamp(0.75rem, 3.75vw, var(--detail)); }
+  .docked .name { grid-area: 2 / 1; font-size: clamp(1rem, 4.9vw, var(--title)); }
+  .docked .name span { display: none; }
+  .docked nav { grid-area: 2 / 2; justify-content: flex-end; gap: min(1.35rem, 3.4vw); margin-right: min(1.35rem, 3.4vw); }
+  .docked .theme { grid-area: 2 / 3; }
   .group { margin-top: 3.5rem; }
   .entry.pictured { gap: 0 1.25rem; }
   .hello { gap: 1.4rem 1.25rem; }
@@ -252,6 +256,7 @@ main { flex: 1; padding-top: 5.6rem; padding-bottom: 5rem; }
   main { padding-left: 1rem; padding-right: 1rem; }
   .top { --edge: 1rem; }
   .top nav { gap: 0.9rem; }
+  .docked nav { gap: 0.7rem; margin-right: 0.7rem; }
 }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 @media print { .below, .below .tile { opacity: 1; transform: none; } .top nav, .theme, .tile, .wave, .scene { display: none; } }

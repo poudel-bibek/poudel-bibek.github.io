@@ -67,7 +67,7 @@ for token, computer, small in re.findall(r"\| `(--\w+)` \| ([\d.]+rem) \| ([\d.]
     now = block(":root", phone).get(token, light.get(token))
     expect(now == small, f"{token} on phones is {now}, DESIGN.md says {small}")
 for size in re.findall(r"font-size:\s*([^;]+);", rest):
-    expect(re.fullmatch(r"var\(--(page|title|body|detail)\)|calc\(var\(--page\) \* 1\.7\)|clamp\(0\.72rem, 3\.4vw, 0\.8125rem\)|90%|100%", size), f"font-size: {size} is not one of the four sizes (or the hand's, or the contact labels' on phones)")
+    expect(re.fullmatch(r"var\(--(page|title|body|detail)\)|calc\(var\(--page\) \* 1\.7\)|clamp\(0\.72rem, 3\.4vw, 0\.8125rem\)|clamp\(0\.75rem, 3\.75vw, var\(--detail\)\)|clamp\(1rem, 4\.9vw, var\(--title\)\)|90%|100%", size), f"font-size: {size} is not one of the four sizes (or the hand's, or one that shrinks to fit a phone)")
 for weight in re.findall(r"font-weight:\s*([^;]+);", rest):
     expect(weight in ("500", "600"), f"font-weight: {weight} is not in the system")
 faces = re.findall(r'@font-face\s*\{\s*font-family:\s*"?([\w -]+)"?;(.*?)\}', (SITE / "style.css").read_text(), re.S)

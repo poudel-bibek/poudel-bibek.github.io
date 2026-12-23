@@ -9,6 +9,26 @@ const mark = () => header.classList.toggle('moved', scrollY > 24);
 addEventListener('scroll', mark, { passive: true });
 mark();
 
+// ---- On phones, once the name has scrolled away, its initials and the theme button join the links ----
+const phone = matchMedia('(max-width: 40rem)');
+const links = [...header.querySelectorAll('nav a')];
+function dock(slide) {
+  const docked = phone.matches && header.getBoundingClientRect().top <= parseFloat(getComputedStyle(header).top) + 0.5;
+  if (docked === header.classList.contains('docked')) return;
+  const before = links.map((link) => link.getBoundingClientRect().left);
+  header.classList.toggle('docked', docked);
+  if (!slide || calm.matches || !phone.matches) return;
+  const timing = { duration: 260, easing: 'ease-out' };
+  links.forEach((link, i) => {
+    const moved = before[i] - link.getBoundingClientRect().left;
+    link.animate([{ transform: `translateX(${moved}px)` }, { transform: 'none' }], timing);
+  });
+  for (const part of header.querySelectorAll('.name, .theme')) part.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+}
+addEventListener('scroll', () => dock(true), { passive: true });
+phone.addEventListener('change', () => dock(false));
+dock(false);
+
 // ---- Morning and night ----
 // The other scene is loaded first, so the fade never shows a gap.
 const other = () => (root.dataset.theme === 'dark' ? 'light' : 'dark');
