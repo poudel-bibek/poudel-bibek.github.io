@@ -112,6 +112,7 @@ On phones tiles stay still. For people who ask for less motion, the page and the
 - Plain and short. Say what something is, not how great it is.
 - Lists of three or more take the Oxford comma: Mac, Windows, and Linux.
 - Titles and author names match the published paper exactly. A first and last name never split across lines (`&nbsp;`), and neither does a hyphenated word (`class="whole"`).
+- Products go by their names, never their web addresses: AlphaTransit and Cowrite, each linked to its site.
 - Point to Substack without selling: "I write on Substack." Never "Subscribe".
 - Sentences carry their own logic. Never use a colon to join two ideas in place of words like "by" or "because". A colon only introduces a list.
 - Say it directly. The research does something; it never "aims to", "seeks to", or "tries to".
