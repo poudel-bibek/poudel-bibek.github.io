@@ -99,9 +99,10 @@ main { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 2rem; }
 .top nav a:hover, .theme:hover { color: var(--ink); }
 .top nav [aria-current] { color: var(--ink); font-weight: 600; }
 .top nav a::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }   /* room for the bold version, so the menu never moves */
-/* the moon and sun are as tall as a capital letter of the menu and stand on the same line */
+/* The moon (0.86em) and the sun (0.96em) are a little taller than the capitals (0.7em) and centered on them.
+   Outlines and rays look smaller than letters of the same height. */
 .theme { display: flex; padding: 1rem 0.75rem; margin: -1rem -0.75rem; border: 0; background: none; font-size: var(--body); line-height: 1; cursor: pointer; }
-.theme svg { width: auto; height: 0.7em; }
+.theme svg { position: relative; top: 0.13em; width: auto; height: 0.96em; }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 
 /* ---- Groups: a quiet label on the left, its entries on the right ---- */
@@ -242,8 +243,9 @@ main { flex: 1; padding-top: 5.6rem; padding-bottom: 5rem; }
   .top nav a { padding: 0.45rem 0; font-size: clamp(0.75rem, 3.75vw, var(--detail)); }
   .docked .name { grid-area: 2 / 1; font-size: clamp(1rem, 4.9vw, var(--title)); }
   .docked .name span { display: none; }
-  .docked nav { grid-area: 2 / 2; justify-content: flex-end; gap: min(1.35rem, 3.4vw); margin-right: min(1.35rem, 3.4vw); }
+  .docked nav { grid-area: 2 / 2; justify-content: flex-end; gap: min(1.35rem, 3.2vw); margin-right: min(1.35rem, 3.2vw); }
   .docked .theme { grid-area: 2 / 3; }
+  .top:not(.docked) .theme svg { top: 0.03em; }      /* beside the name, whose capitals are taller */
   .group { margin-top: 3.5rem; }
   .entry.pictured { gap: 0 1.25rem; }
   .hello { gap: 1.4rem 1.25rem; }

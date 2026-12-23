@@ -64,7 +64,7 @@ These four are the only sizes. On computers the whole page is set at 90%, so the
 ## Icons
 
 - Contact icons: thin line drawings on a 24 × 24 grid, 1.4 stroke, round ends, no fill, with a small label underneath. All six stay: Email, LinkedIn, Scholar, GitHub, Twitter (with the X logo), Substack.
-- Light and dark switch: the original moon and sun, as tall as a capital letter of the menu, standing on the same line as the text. Nothing hangs below.
+- Light and dark switch: the original moon and sun, sized to look as big as the menu's capitals and centered on them: the moon 0.86em, the sun 0.96em, the capitals 0.7em. Outlines look smaller than letters, so an exact match looks too small, and matching the full letter height, tails included, looks too big.
 - No icons anywhere else.
 
 ## Paper tiles
