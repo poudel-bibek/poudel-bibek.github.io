@@ -35,6 +35,12 @@ jobs:
         run: python3 scripts/update_posts.py
       - name: Check the site against DESIGN.md
         run: python3 scripts/check_design.py
+      # Browsers keep files for a while. A new version tag makes sure nobody gets a new page with an old style or script.
+      - name: Tag the style and script with their version
+        run: |
+          v=$(cat site/style.css site/site.js | sha1sum | cut -c1-8)
+          find site -name '*.html' -exec sed -i -E "s#\"/(style\.css|site\.js)\"#\"/\1?v=$v\"#g" {} +
+          grep -q "style.css?v=$v" site/index.html
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:

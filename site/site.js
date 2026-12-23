@@ -1,4 +1,4 @@
-// The theme button, the menu on phones, tiles that lean under the pointer, blocks that rise in while scrolling, links that open in a new tab, and getting the next page ready.
+// The theme button, tiles that lean under the pointer, blocks that rise in while scrolling, links that open in a new tab, and getting the next page ready.
 
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -8,21 +8,6 @@ const header = document.querySelector('.top');
 const mark = () => header.classList.toggle('moved', scrollY > 24);
 addEventListener('scroll', mark, { passive: true });
 mark();
-
-// ---- The menu on phones: three lines that turn into a cross ----
-const menuButton = document.querySelector('.menu');
-function openMenu(open) {
-  header.classList.toggle('open', open);
-  menuButton.setAttribute('aria-expanded', open);
-  menuButton.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
-}
-menuButton.addEventListener('click', () => openMenu(!header.classList.contains('open')));
-document.addEventListener('click', (event) => { if (!header.contains(event.target)) openMenu(false); });
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !header.classList.contains('open')) return;
-  openMenu(false);
-  menuButton.focus();
-});
 
 // ---- Morning and night ----
 // The other scene is loaded first, so the fade never shows a gap.
@@ -57,11 +42,7 @@ for (const name of ['pageswap', 'pagereveal']) {
 // A page made ready earlier, or reopened with the back button, takes the theme chosen since.
 const catchUp = () => { root.dataset.theme = localStorage.getItem('pref-theme') || 'light'; };
 document.addEventListener('prerenderingchange', catchUp);
-addEventListener('pageshow', (event) => {
-  if (!event.persisted) return;
-  catchUp();
-  openMenu(false);
-});
+addEventListener('pageshow', (event) => { if (event.persisted) catchUp(); });
 addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => fetchScene(other())));
 
 // ---- Tiles lean a little towards the pointer (style.css says how much) ----

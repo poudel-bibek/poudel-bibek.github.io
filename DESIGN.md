@@ -39,7 +39,7 @@ One family: **Lora**. No second font anywhere.
 |---|---|---|---|---|
 | Page title | `--page` | 2.5rem | 2rem | One per page |
 | Title | `--title` | 1.3125rem | 1.1875rem | Papers, projects, posts, his name in the header |
-| Body | `--body` | 1.0625rem | 1.0625rem | Sentences, rows in a list, the menu |
+| Body | `--body` | 1.0625rem | 1.0625rem | Sentences, rows in a list, the menu (Detail on phones) |
 | Detail | `--detail` | 0.9375rem | 0.9375rem | Everything under a title: authors, descriptions, venues, links, dates, labels |
 
 These four are the only sizes. On computers the whole page is set at 90%, so they come out at 36, 19, 15 and 13.5 px. That 90% is the one dial to turn if everything feels too big or too small.
@@ -49,11 +49,11 @@ These four are the only sizes. On computers the whole page is set at 90%, so the
 
 ## Layout
 
-- The bar with the name and the menu stays in view while scrolling, on a solid background so nothing shows through it. On phones it is one row: the name, the light and dark switch, and three lines that turn into a cross and open the four links below.
+- The menu stays in view while scrolling, on a solid background so nothing shows through it. On phones the light and dark switch sits beside the name and the four links sit in a row below, always visible, so every page is one tap away. Scrolling hides the name row and keeps the links. No menu button.
 - On wide screens, group labels (a year, "Lectures") sit in a narrow column on the left. Below 56rem everything becomes one centered column.
 - Pages with papers or projects put the tile on the right of the text, on phones too.
 
-**One left edge.** Titles, text, bullets' text, and contact labels each start exactly on their line, to within 2 px measured on the ink itself. Each contact logo is centered over its own label. Big page titles are pulled left a touch, because large letters carry more space on their side.
+**One left edge.** Titles, text, bullets' text, and contact labels each start exactly on their line, to within 2 px measured on the ink itself. Each contact logo is centered over its own label, and all six stay on one row, on phones too, where their labels shrink to between 11.5 and 13 px to fit. Big page titles are pulled left a touch, because large letters carry more space on their side.
 
 **Lines.** One thin line under each page title, below its intro sentence if it has one. On Publications, a short line under each year. No other lines.
 
@@ -65,7 +65,6 @@ These four are the only sizes. On computers the whole page is set at 90%, so the
 
 - Contact icons: thin line drawings on a 24 × 24 grid, 1.4 stroke, round ends, no fill, with a small label underneath. All six stay: Email, LinkedIn, Scholar, GitHub, Twitter (with the X logo), Substack.
 - Light and dark switch: the original moon and sun, exactly as tall as the menu's letters (on phones, the name's).
-- Phone menu: three lines that turn into a cross, the same height as the moon.
 - No icons anywhere else.
 
 ## Paper tiles
@@ -99,12 +98,11 @@ Every page ends in its own place, made by `mountains/scenes.py`. No photo is use
 
 ## Motion
 
-Five things move, all quietly:
+Four things move, all quietly:
 
 - **Going to another page** is a 0.18 second fade. The menu, the title line, and the page width never shift, so nothing jumps.
 - **Light and dark** switch with a slow 1.2 second fade, like the sun coming up.
 - **Scrolling** brings each paper, project, post, or list in once: a 0.7 second fade with a 1.75rem rise, starting just inside the bottom of the screen, the tile 0.12 seconds behind its text. Whatever is on screen when the page opens never waits, and nothing repeats when scrolling back.
-- **The phone menu** opens in a quarter of a second while its three lines turn into a cross.
 - **Tiles** under the pointer lift 2 px, lean up to 5 degrees toward it, and get slightly lighter or darker, like a card picked up under a lamp. No shine, no glow, no bounce. They settle flat again when the pointer leaves.
 
 On phones tiles stay still. For people who ask for less motion, the page and theme changes are instant and tiles stay flat.
@@ -133,4 +131,4 @@ Then run `python3 scripts/check_design.py`.
 
 ## Tried and dropped
 
-A search box on Publications. Tiles that fold, open, or tilt far with a bright shine. Photos and screenshots as tiles. Overpass and Libre Franklin. Pinkish, salmon, and orange reds. Lines on every section. Separate dark versions of the tiles. Hands drawn for the site: with a skin tone and a suit sleeve, in cut paper, in 3D, and flat.
+A search box on Publications. Tiles that fold, open, or tilt far with a bright shine. Photos and screenshots as tiles. Overpass and Libre Franklin. Pinkish, salmon, and orange reds. Lines on every section. Separate dark versions of the tiles. A phone menu behind a three-line button. Hands drawn for the site: with a skin tone and a suit sleeve, in cut paper, in 3D, and flat.
