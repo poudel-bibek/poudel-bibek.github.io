@@ -43,8 +43,8 @@
   --muted: #999ca1;
   --line: #37393d;
   --name: #d9362f;
-  --link: #8fb8dc;
-  --rule: rgb(143 184 220 / 0.38);
+  --link: #a4bdd2;
+  --rule: rgb(164 189 210 / 0.38);
   --shade: rgb(0 0 0 / 0.35);
   --regular: 440;          /* light letters on dark look thinner than they are */
   --dim: 0.82;             /* tiles and the hand are the same picture, turned down */

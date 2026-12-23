@@ -24,10 +24,10 @@ Use the names, never a new color.
 | `--muted` | `#66707b` | `#999ca1` | Labels, venues, dates, the rest of the menu |
 | `--line` | `#dfe4ea` | `#37393d` | Thin lines, post boxes |
 | `--name` | `#1b6aa5` | `#d9362f` | His name in the header, nothing else |
-| `--link` | `#1b6aa5` | `#8fb8dc` | Links and icons |
+| `--link` | `#1b6aa5` | `#a4bdd2` | Links and icons |
 
 - **Red** is a true red (hue 28), slightly softened, with no pink and no orange in it. In dark mode it appears once, on the name.
-- **Links** have the same thin, faint underline in both modes, and it turns solid under the pointer. They are blue in both. Dark mode uses the same blue made lighter and softer, so it reads easily and does not glare. The menu, titles, and icons have no underline.
+- **Links** have the same thin, faint underline in both modes, and it turns solid under the pointer. They are blue in both. Dark mode uses a quiet, grayer version of the same blue, so links are easy to spot without pulling the eye. The menu, titles, and icons have no underline.
 - **Dark mode** has no pure white and no pure black.
 - **Light is the default** for everyone, whatever their device is set to. Someone who switches to dark stays in dark on their next visit.
 
