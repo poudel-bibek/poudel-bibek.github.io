@@ -79,7 +79,7 @@ One square tile for each paper and project, made by `tiles/make.py`.
 - **In dark mode:** the very same picture, turned down to 82% (`--dim`), so its paper is about as bright as the text. Never a separate dark drawing: on charcoal the paper loses its texture and the colors turn muddy.
 - **Size:** one 450 × 450 px file, shown at 9.375rem (6.25rem on phones).
 
-The **waving hand** on the homepage is the standard 👋 emoji, beside the photo and as tall as the page title, turned down like the tiles in dark mode. It is a small touch, never the highlight, and never a drawing of our own.
+The **waving hand** on the homepage is the standard 👋 emoji, beside the photo and 1.7 times the size of the page title, turned down like the tiles in dark mode. It is a small touch, never the highlight, and never a drawing of our own.
 
 ## Scenes
 

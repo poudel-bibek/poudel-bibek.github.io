@@ -175,7 +175,7 @@ main { flex: 1; padding-top: 5.6rem; padding-bottom: 5rem; }
 /* ---- Home. Contact labels start on the text's left edge, and each logo is centered over its label. ---- */
 .hello { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 0.9rem 2.25rem; align-items: end; }
 .me { grid-row: 1 / 3; width: 11rem; height: auto; border-radius: 6px; }
-.wave { font-size: var(--page); line-height: 1; opacity: var(--dim); }
+.wave { font-size: calc(var(--page) * 1.7); line-height: 1; opacity: var(--dim); }
 .bio p, .bio ul { margin-top: 1.2rem; }
 .bio p:has(+ ul) + ul { margin-top: 0.8rem; }
 .bio ul + p { margin-top: 1.6rem; }
