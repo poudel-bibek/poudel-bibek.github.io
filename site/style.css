@@ -42,9 +42,9 @@
   --text: #c6c8cb;
   --muted: #999ca1;
   --line: #37393d;
-  --name: #e01f1b;
-  --link: #e2e3e5;
-  --rule: rgb(226 227 229 / 0.32);
+  --name: #d9362f;
+  --link: #8fb8dc;
+  --rule: rgb(143 184 220 / 0.38);
   --shade: rgb(0 0 0 / 0.35);
   --regular: 440;          /* light letters on dark look thinner than they are */
   --dim: 0.82;             /* tiles and the hand are the same picture, turned down */
@@ -133,8 +133,6 @@ main { flex: 1; padding-top: 5.6rem; padding-bottom: 5rem; }
 .people b { color: var(--ink); font-weight: 500; }
 .meta { display: flex; flex-wrap: wrap; gap: 0 1.15rem; color: var(--muted); }
 .meta span { margin-right: 0.35rem; }
-[data-theme="dark"] .meta a { color: var(--text); }
-[data-theme="dark"] .meta a:hover { color: var(--ink); }
 
 /* ---- Rows: a compact list. The year sits right in front of its title, and the two are one plain link. ---- */
 .rows { margin-top: -0.3rem; }
