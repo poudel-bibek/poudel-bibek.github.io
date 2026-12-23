@@ -23,7 +23,7 @@ Use the names, never a new color.
 | `--text` | `#3a444f` | `#c6c8cb` | Sentences |
 | `--muted` | `#66707b` | `#999ca1` | Labels, venues, dates, the rest of the menu |
 | `--line` | `#dfe4ea` | `#37393d` | Thin lines, post boxes |
-| `--name` | `#1b6aa5` | `#d9362f` | His name in the header, nothing else |
+| `--name` | `#1b6aa5` | `#c82c26` | His name in the header, nothing else |
 | `--link` | `#1b6aa5` | `#a4bdd2` | Links and icons |
 
 - **Red** is a true red (hue 28), slightly softened, with no pink and no orange in it. In dark mode it appears once, on the name.
