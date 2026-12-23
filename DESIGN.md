@@ -49,7 +49,7 @@ These four are the only sizes. On computers the whole page is set at 90%, so the
 
 ## Layout
 
-- The menu stays in view while scrolling, on a solid background so nothing shows through it. On phones the light and dark switch sits beside the name and the four links sit in a row below, always visible, so every page is one tap away. Once that first row has scrolled away, the initials BP (in the name's color), the links on the right, and the switch share one row. No menu button.
+- The menu stays in view while scrolling, on a solid background so nothing shows through it. On phones the light and dark switch sits beside the name and the four links sit in a row below, always visible, so every page is one tap away. Once that first row has scrolled away, the initials BP (in the name's color), the links on the right, and the switch share one row. No menu button. At the very top of the page the phone header is not sticky, because iPhone browsers draw their own layers over one that is.
 - On wide screens, group labels (a year, "Lectures") sit in a narrow column on the left. Below 56rem everything becomes one centered column.
 - Pages with papers or projects put the tile on the right of the text, on phones too.
 

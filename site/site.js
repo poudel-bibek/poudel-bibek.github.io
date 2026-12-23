@@ -13,7 +13,8 @@ mark();
 const phone = matchMedia('(max-width: 40rem)');
 const links = [...header.querySelectorAll('nav a')];
 function dock(slide) {
-  const docked = phone.matches && header.getBoundingClientRect().top <= parseFloat(getComputedStyle(header).top) + 0.5;
+  const docked = phone.matches && header.classList.contains('moved')
+    && header.getBoundingClientRect().top <= parseFloat(getComputedStyle(header).top) + 0.5;
   if (docked === header.classList.contains('docked')) return;
   const before = links.map((link) => link.getBoundingClientRect().left);
   header.classList.toggle('docked', docked);
