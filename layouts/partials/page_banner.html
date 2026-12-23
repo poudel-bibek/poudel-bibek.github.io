@@ -1,6 +1,0 @@
-{{- /* Static page banner. Each page gets a fixed image from /static/banners/.
-       Usage: {{ partial "page_banner.html" (dict "num" 1) }} */ -}}
-{{- $num := .num | default 1 }}
-<div class="page-banner-wrap">
-  <img class="page-banner" src="/banners/banner-{{ $num }}.jpg" alt="">
-</div>

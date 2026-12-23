@@ -1,9 +1,6 @@
 .DS_Store
-preview-bright/
-public/
-resources/_gen/
-hugo_stats.json
-data/substack.json
+.claude/
 mountains/build/
 __pycache__/
-.claude/
+# the last local Hugo build
+public/
